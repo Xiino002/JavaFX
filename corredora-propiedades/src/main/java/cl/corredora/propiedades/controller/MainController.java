@@ -45,7 +45,6 @@ public class MainController {
     private final FilteredList<Propiedad> propiedadesFiltradas = new FilteredList<>(propiedades, p -> true);
     private final SortedList<Propiedad> propiedadesOrdenadas = new SortedList<>(propiedadesFiltradas);
 
-    // --- Tabla ---
     @FXML private TableView<Propiedad> tablaPropiedades;
     @FXML private TableColumn<Propiedad, Long> colId;
     @FXML private TableColumn<Propiedad, String> colTipo;
@@ -56,7 +55,6 @@ public class MainController {
     @FXML private TableColumn<Propiedad, String> colDetalle;
     @FXML private TableColumn<Propiedad, String> colCondicion;
 
-    // --- Formulario ---
     @FXML private ComboBox<String> cmbTipoPropiedad;
     @FXML private CheckBox chkAmoblada;
     @FXML private TextField txtDescripcion;
@@ -75,7 +73,6 @@ public class MainController {
     @FXML private TextField txtBuscarId;
     @FXML private Label lblIdSeleccionado;
 
-    // --- Funcionalidad extra: filtros dinámicos ---
     @FXML private ComboBox<String> cmbFiltroCondicion;
     @FXML private ComboBox<String> cmbFiltroTipo;
     @FXML private Label lblResultados;
@@ -93,10 +90,6 @@ public class MainController {
         configurarBotones();
         cargarPropiedades();
     }
-
-    // ------------------------------------------------------------------
-    // Configuración inicial
-    // ------------------------------------------------------------------
 
     private void configurarCombos() {
         cmbTipoPropiedad.setItems(FXCollections.observableArrayList(TIPO_CASA, TIPO_DEPARTAMENTO));
@@ -158,10 +151,6 @@ public class MainController {
         btnEliminar.disableProperty().bind(sinSeleccion);
     }
 
-    // ------------------------------------------------------------------
-    // Filtros dinámicos (FilteredList, sin tocar la DB)
-    // ------------------------------------------------------------------
-
     private void aplicarFiltros() {
         String condicion = cmbFiltroCondicion.getValue();
         String tipo = cmbFiltroTipo.getValue();
@@ -187,9 +176,6 @@ public class MainController {
         lblResultados.setText("Mostrando " + propiedadesFiltradas.size() + " de " + propiedades.size() + " propiedades");
     }
 
-    // ------------------------------------------------------------------
-    // Acciones de la vista
-    // ------------------------------------------------------------------
 
     @FXML
     private void onCrear() {
@@ -291,9 +277,6 @@ public class MainController {
         }
     }
 
-    // ------------------------------------------------------------------
-    // Carga de datos y manejo del formulario
-    // ------------------------------------------------------------------
 
     private void cargarPropiedades() {
         try {
@@ -343,10 +326,6 @@ public class MainController {
         lblIdSeleccionado.setText("ID seleccionado: —");
     }
 
-    // ------------------------------------------------------------------
-    // Validación (primera capa: formulario) y construcción del modelo
-    // (segunda capa: setters del modelo)
-    // ------------------------------------------------------------------
 
     private boolean formularioValido() {
         List<String> errores = new ArrayList<>();
@@ -415,10 +394,6 @@ public class MainController {
             default -> throw new PropiedadException("Tipo de propiedad no soportado.");
         };
     }
-
-    // ------------------------------------------------------------------
-    // Utilidades de presentación
-    // ------------------------------------------------------------------
 
     private String describirDetalle(Propiedad p) {
         if (p instanceof Casa casa) {
