@@ -5,10 +5,6 @@ import cl.corredora.propiedades.util.Validaciones;
 
 import java.time.Year;
 
-/**
- * Superclase abstracta del catálogo. Todos los setters validan y lanzan
- * {@link PropiedadException} ante datos inválidos.
- */
 public abstract class Propiedad {
 
     public static final int ANIO_MINIMO = 1800;
@@ -35,19 +31,16 @@ public abstract class Propiedad {
         return Year.now().getValue();
     }
 
-    /** Campo calculado: no se persiste en la base de datos. */
     public String getCondicion() {
         return (anioActual() - anioConstruccion) <= ANTIGUEDAD_MAXIMA_NUEVA ? "Nueva" : "Usada";
     }
 
-    /** Nombre legible del tipo concreto ("Casa" o "Departamento"). */
     public abstract String getTipo();
 
     public Long getId() {
         return id;
     }
 
-    /** El ID puede ser null (propiedad aún no persistida); si existe debe ser positivo. */
     public final void setId(Long id) {
         if (id != null && id <= 0) {
             throw new PropiedadException("El ID debe ser un número positivo.");
