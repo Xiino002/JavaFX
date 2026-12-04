@@ -11,14 +11,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
 
-/**
- * Implementación del DAO que mantiene las propiedades en memoria (sin base de datos).
- * Los datos viven mientras la aplicación está abierta. Se precargan algunas propiedades
- * de ejemplo para poder probar el catálogo de inmediato.
- *
- * <p>Como la capa de servicio solo conoce la interfaz {@link PropiedadDAO}, esta clase se puede
- * reemplazar más adelante por una implementación JDBC sin modificar controlador ni repositorio.
- */
 public class PropiedadDAOImpl implements PropiedadDAO {
 
     private final Map<Long, Propiedad> almacen = new TreeMap<>();
