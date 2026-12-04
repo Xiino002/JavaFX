@@ -5,7 +5,6 @@ import cl.corredora.propiedades.model.Propiedad;
 import java.util.List;
 import java.util.Optional;
 
-/** Capa de acceso a datos orientada al dominio; la usa el controlador. */
 public interface PropiedadRepository {
 
     Propiedad guardar(Propiedad propiedad);
