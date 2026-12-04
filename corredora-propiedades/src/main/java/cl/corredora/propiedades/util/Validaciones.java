@@ -4,10 +4,6 @@ import cl.corredora.propiedades.exception.PropiedadException;
 
 import java.util.Collection;
 
-/**
- * Validaciones reutilizables. Lanzan {@link PropiedadException} con un mensaje
- * legible para el usuario final.
- */
 public final class Validaciones {
 
     private Validaciones() {
