@@ -16,7 +16,7 @@ public class MainApp extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        // Composición manual de dependencias: DAO -> Repository -> Controller
+       
         PropiedadDAO dao = new PropiedadDAOImpl();
         PropiedadRepository repository = new PropiedadRepositoryImpl(dao);
 
